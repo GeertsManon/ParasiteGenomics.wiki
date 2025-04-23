@@ -82,6 +82,7 @@ This will produce an interactive plot. Hover over the plot to display the result
 hist_depth(LC2434A1)
 ```
 ❓Question 4.1: What insights do you gather when comparing this specific isolate's median depths per chromosome?
+> 💡 Hint: compare chromosome 5 with the three other chromosomes
 
 Calculate the median read depth across all positions in the genome:
 ```
