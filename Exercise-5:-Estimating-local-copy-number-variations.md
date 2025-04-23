@@ -1,6 +1,6 @@
 In this exercise, you'll identify local copy number variations through sliding window analysis of read depths.
 
-## 1️⃣ Sliding window analysis
+# 1️⃣ Sliding window analysis
 
 Local copy number variations can be identified by analyzing read depths in windows across the genome. We'll compute the **median read depth within non-overlapping windows** of 10 [kb](https://www.genome.gov/genetics-glossary/Kilobase) (kilobases):
 
@@ -15,7 +15,7 @@ Column | Description
 Column 1 | Position of the 10kb window on chromosome 10
 Column 2 | Median read depth for that window
 
-## 2️⃣ Normalizing for chromosome copy number
+# 2️⃣ Normalizing for chromosome copy number
 
 To correct for chromosome-level CNVs, divide the 10kb median read depths by the median chromosomal read depth:
 ```
@@ -27,7 +27,7 @@ LC2434A1.chr10$HaploidCN <- LC2434A1.chr10$Depth/LC2434A1.chr10.median
 head(LC2434A1.chr10)
 ```
 
-## 3️⃣ Statistical detection of local CNVs
+# 3️⃣ Statistical detection of local CNVs
 
 Theoretically, when there are no local copy number variations, the median haploid read depths for each 10kb window should be approximately 1.0. Regions where the median haploid read depth significantly deviates from 1.0 represent potential local copy number variations.
 Calculate the [standard score](https://en.wikipedia.org/wiki/Standard_score) (Z-score) to identify statistically significant variations:
@@ -48,7 +48,7 @@ The Z-score indicates how many standard deviations a value is from the mean. Val
 
 Repeat the analyses for isolate PER069A1 and LC1408A1.
 
-## 4️⃣ Comparative Analysis Between Species
+# 4️⃣ Comparative Analysis Between Species
 
 Specifically for this study, we are interested in whether there is a difference in genomic structure between the two _Leishmania_ species. Therefore, we want to compare the median read depths in isolate LC2434A1 (_L. peruviana_) with isolate PER094A1 (_L. braziliensis_). To do so, subtract their haploid copy numbers:
 ```
