@@ -21,8 +21,10 @@ less -S LC2434A1_sorted.depth
 We will now analyze the read depth in R to estimate chromosome and local copy numbers. Download following files from the supercomputer to your local computer:
 * Step one: 
 <img width="1467" alt="image" src="https://github.com/user-attachments/assets/3ce3bfa2-5643-479f-a127-586b75b7b671" />
+
 * Step two: 
 <img width="1513" alt="image" src="https://github.com/user-attachments/assets/46815f30-1c73-4f1e-821e-5a6310cf141a" />
+
 * Step three: 
 <img width="1513" alt="image" src="https://github.com/user-attachments/assets/1cf4e426-569c-4355-9005-fe73642eacd9" />
 
