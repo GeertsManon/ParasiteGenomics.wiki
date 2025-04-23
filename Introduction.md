@@ -12,7 +12,7 @@ This tutorial is based on the [published work of Dr. Frederik Van Den Broeck and
 
 Go to [OpenOnDemand](https://ondemand.hpc.kuleuven.be/) and launch an "Interactive Shell" with the following parameters:
 
-<img width="700" alt="image" src="https://github.com/user-attachments/assets/b1459d35-a48f-4be8-aa0d-4b167f0afb43" /> <img width="530" alt="image" src="https://github.com/user-attachments/assets/6c20b5ed-83d5-4c2a-bd49-99d0e0ae1da2" />
+<img width="530" alt="image" src="https://github.com/user-attachments/assets/6c20b5ed-83d5-4c2a-bd49-99d0e0ae1da2" />
 
 Once your job has been accepted, go to your data directory and make a new directory for today's lecture:
 ```
