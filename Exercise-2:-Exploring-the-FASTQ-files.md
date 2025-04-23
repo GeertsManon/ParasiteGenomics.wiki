@@ -18,6 +18,6 @@ CCTGCGACACCCTCTCCCACTGTACCGGGGAAATCCTCCCGAGGGCCAGGGTACACGGGTTAGGGTTAGGGTTAGGGTAC
 ❓**Question 2.3**: What is the total number of reads for isolate LC2434A1?
 
 
-> Hint: with `grep`, you can use `^` to force a pattern to match only at the start. The following example displays lines starting with the `@` only: `grep '^@' <file.fq>`. Please take a look at the documentation of [grep](https://www.ibm.com/docs/en/aix/7.1?topic=g-grep-command#grep__row-d3e143928) to find the **correct parameter** for counting matching lines. 
+> 💡 Hint: with `grep`, you can use `^` to force a pattern to match only at the start. The following example displays lines starting with the `@` only: `grep '^@' <file.fq>`. Please take a look at the documentation of [grep](https://www.ibm.com/docs/en/aix/7.1?topic=g-grep-command#grep__row-d3e143928) to find the **correct parameter** for counting matching lines. 
 
 
