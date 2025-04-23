@@ -84,17 +84,42 @@ hist_depth(LC2434A1)
 ❓Question 4.1: What insights do you gather when comparing this specific isolate's median depths per chromosome?
 > 💡 Hint: compare chromosome 5 with the three other chromosomes
 
+The previous figure gives you an idea of the trend. Let's throw some statistics in. 
+
+
+
+### STEP ONE: Genome-wide median read depth
 Calculate the median read depth across all positions in the genome:
 ```
 LC2434A1.genome.median <- median(LC2434A1[,3])
 LC2434A1.genome.median
 ```
+This should output the following result:
+```
+[1] 52
+```
 
-Calculate the median read depth for each chromosome:
+This value (52) represents the median read depth across all genomic positions in the LC2434A1 isolate. This will serve as our baseline for normalizing chromosome-specific depths.
+
+### STEP TWO: Median read depth per chromosome
+
+Calculate the **median read depth per chromosome**:
 ```
 LC2434A1.chr.median <- calc_somy(LC2434A1)
 LC2434A1.chr.median
 ```
+
+This should produce a table like this:
+```
+     Chromosome MedianDepth
+1 LbrM_01_v4_35          49
+2 LbrM_02_v4_37          46
+3 LbrM_05_v4_38          76
+4 LbrM_10_v4_47          46
+```
+Notice that most chromosomes have median depths in the mid- to upper 40s, but chromosome 5 (LbrM_05_v4_38) has a substantially higher median depth (76). This suggests that chromosome 5 might have a higher copy number than the other chromosomes.
+
+### STEP THREE: Haploid chromosome copy number
 
 Divide the chromosomal median read depths by the genome-wide median read depth to get the [haploid](https://www.genome.gov/genetics-glossary/haploid) chromosome copy numbers:
 ```
@@ -102,7 +127,31 @@ LC2434A1.chr.median$HaploidCN <- LC2434A1.chr.median$MedianDepth/LC2434A1.genome
 LC2434A1.chr.median
 ```
 
+The output should look like this:
+```
+     Chromosome MedianDepth HaploidCN
+1 LbrM_01_v4_35          49 0.9423077
+2 LbrM_02_v4_37          46 0.8846154
+3 LbrM_05_v4_38          76 1.4615385
+4 LbrM_10_v4_47          46 0.8846154
+```
+
+### STEP FOUR: Interpretation
+
+The haploid copy number (HCN) values have important biological interpretations:
+* A value of approximately 1.0 indicates a standard haploid copy number (expected in a balanced genome)
+* Values significantly below 1.0 suggest potential deletions or loss of chromosomal material
+* Values significantly above 1.0 suggest duplications or amplifications of chromosomal material
+
+For the LC2434A1 isolate:
+
+* Chromosomes 1, 2, and 10 have HCN values slightly below 1.0 (between 0.88 and 0.94), which is close to the expected value of 1.0.
+* Chromosome 5 has an HCN of approximately 1.46, which is nearly 1.5 times the expected value, strongly suggesting additional copies of this chromosome. Can you guess how many copies of chromosome 5 the LC2434A1 isolate has, assuming the organism is normally diploid?
+
+In Leishmania parasites, chromosomal copy number variations are common adaptations to environmental stresses and drug pressures or can be characteristic of specific strains. The elevated copy number of chromosome 5 in LC2434A1 may confer specific biological properties on this isolate.
+
 Repeat these steps for isolates LC1408A1 and PER069A1 and fill in the following table:
+
 Chromosome | LC2434A1 | LC1408A1 | PER069A1
 -- | -- | -- | --
 LbrM_01_v4_35 | | |
