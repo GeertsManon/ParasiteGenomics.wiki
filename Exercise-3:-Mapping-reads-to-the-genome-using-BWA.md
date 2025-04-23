@@ -21,7 +21,7 @@ Convert the [SAM file](https://wiki.bits.vib.be/index.php/SAM/BAM) to a BAM file
 samtools view -b -o LC2434A1.bam LC2434A1.sam
 ```
 
-# Sort mapped reads
+# 3️⃣ Sort mapped reads
 Sort the BAM file (otherwise, the indexing, subsequently required for downstream tools, won't work):
 ```
 samtools sort -o LC2434A1_sorted.bam LC2434A1.bam
@@ -37,7 +37,7 @@ A [BAM file](https://wiki.bits.vib.be/index.php/SAM/BAM) (.bam) is the compresse
 samtools view LC2434A1_sorted.bam | less -S
 ```
 
-# Mapping statistics
+# 4️⃣ Calculate mapping statistics
 [SAMtools view](http://www.htslib.org/doc/samtools-view.html) provides many options to manipulate the alignment file. For instance, count the number of records in your BAM file:
 ```
 samtools view -c LC2434A1_sorted.bam
