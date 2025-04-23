@@ -1,3 +1,5 @@
+In this exercise, you'll examine the raw sequencing data in FASTQ format, understanding its structure and content.
+
 Use the following command to view one of the [FASTQ files](https://knowledge.illumina.com/software/general/software-general-reference_material-list/000002211). The `-S` option is used to chop long lines rather than wrapping. To quit the viewing page, type `q`.
 ```
 less -S LC2434A1.1.fq
