@@ -79,7 +79,7 @@ This will produce an interactive plot. Hover over the plot to display the result
 ```
 hist_depth(LC2434A1)
 ```
-What insights do you gather when comparing this particular isolate's median depths per chromosome?
+❓Question 4.1: What insights do you gather when comparing this specific isolate's median depths per chromosome?
 
 Calculate the median read depth across all positions in the genome:
 ```
@@ -107,10 +107,10 @@ LbrM_02_v4_37 | | |
 LbrM_05_v4_38 | | |
 LbrM_10_v4_47 | | |
 
-❓Question 4.1: What is the median read depth across the genome of LC1408A1?
+❓Question 4.2: What is the median read depth across the genome of LC1408A1?
 
-❓Question 4.2: What is the median read depth for chromosomes 1 and 5 in isolate LC1408A1?
+❓Question 4.3: What is the median read depth for chromosomes 1 and 5 in isolate LC1408A1?
 
-❓Question 4.3: Assuming [diploidy](https://www.genome.gov/genetics-glossary/Diploid), what is the copy number for chromosome 5 in LC1408A1?
+❓Question 4.4: Assuming [diploidy](https://www.genome.gov/genetics-glossary/Diploid), what is the copy number for chromosome 5 in LC1408A1?
 
-❓Question 4.4: Which isolates and chromosomes show variation in chromosome copy number?
+❓Question 4.5: Which isolates and chromosomes show variation in chromosome copy number?
