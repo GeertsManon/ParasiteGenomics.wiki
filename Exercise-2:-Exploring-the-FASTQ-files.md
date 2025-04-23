@@ -15,7 +15,7 @@ CCTGCGACACCCTCTCCCACTGTACCGGGGAAATCCTCCCGAGGGCCAGGGTACACGGGTTAGGGTTAGGGTTAGGGTAC
 
 ❓**Question 2.2**: Why are there more than one FASTQ file?
 
-❓**Question 2.3**: How many reads are there in total for isolate LC2434A1?
+❓**Question 2.3**: What is the total number of reads for isolate LC2434A1?
 
 
 > Hint: with `grep`, you can use `^` to force a pattern to match only at the start. The following example displays lines starting with the `@` only:
