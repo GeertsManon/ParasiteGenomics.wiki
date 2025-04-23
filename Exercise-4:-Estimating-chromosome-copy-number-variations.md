@@ -1,24 +1,35 @@
-# Calculating per-site read depths
+In this exercise, you'll analyze read depth data to identify chromosomal copy number variations between different isolates.
 
-Based on read depths, we will estimate [copy number variations](https://www.genome.gov/genetics-glossary/Copy-Number-Variation). We will start by computing the read depth at each position within the genome using [SAMtools depth](http://www.htslib.org/doc/samtools-depth.html). Note that you could count only the reads with a minimum mapping quality Q. It is important to leave this option at the default value of 0. This is because reads will have a low mapping quality within gene arrays (or genes with high copies). After all, such reads potentially map to multiple positions. We will use the `-a` option to output depths at all positions, including those with zero reads.
+# 1️⃣ Calculate per-site read depths (supercomputer)
+
+We will estimate [copy number variations](https://www.genome.gov/genetics-glossary/Copy-Number-Variation) based on read depths. First, compute the read depth at each position within the genome using [SAMtools depth](http://www.htslib.org/doc/samtools-depth.html). We will use the `-a` option to output depths at all positions, including those with zero reads:
+
 ```
 samtools depth -a LC2434A1_sorted.bam > LC2434A1_sorted.depth
 ```
 
-Repeat this step for isolate PER069A1 and LC1408A1.
+
+Repeat this step for isolate PER069A1 and LC1408A1:
 ```
 samtools depth -a LC1408A1_sorted.bam > LC1408A1_sorted.depth
 samtools depth -a PER069A1_sorted.bam > PER069A1_sorted.depth
 ```
 
-Have a look at the depth file. Notice that the first column contains the chromosome identifier, the second column the position in the chromosome and the third column contains the read depth. Per position in the reference genome, the read depth is thus given (i.e. [per site read depth or coverage](https://www.nature.com/articles/nrg3642)).
+Examine the depth file format:
 ```
 less -S LC2434A1_sorted.depth
 ```
+Column | Description
+-- | --
+Column 1 | Chromosome identifier
+Column 2 | Position in the chromosome
+Column 3 | Read depth at that position
 
-# Transfer files to your local computer
+Note that the first column contains the chromosome identifier, the second column the position in the chromosome and the third column contains the read depth. Per position in the reference genome, the read depth is thus given (i.e. [per site read depth or coverage](https://www.nature.com/articles/nrg3642)).
 
-We will now analyze the read depth in R to estimate chromosome and local copy numbers. Download following files from the supercomputer to your local computer:
+# 2️⃣ Visual exploration of read depth files (R Studio) 
+
+We will now analyze the read depths in R to estimate chromosome and local copy numbers. Download the following files from the supercomputer to your local computer:
 * Step one: 
 <img width="1467" alt="image" src="https://github.com/user-attachments/assets/3ce3bfa2-5643-479f-a127-586b75b7b671" />
 
@@ -28,7 +39,6 @@ We will now analyze the read depth in R to estimate chromosome and local copy nu
 * Step three: 
 <img width="1513" alt="image" src="https://github.com/user-attachments/assets/1cf4e426-569c-4355-9005-fe73642eacd9" />
 
-# Calculate chromosome CNVs in R Studio
 
 Within R Studio, set the working directory to the directory where you downloaded the files, e.g.:
 ```
@@ -55,16 +65,14 @@ library(dplyr)
 library(scales)
 ```
 
-I have written some functions that can be loaded into your R session. The functions in this script are designed to process and visualize genomic data regarding read depth across chromosomes, making it easier to identify variations in coverage that may indicate structural genomic variations:
+I have written some functions that can be loaded into your R session. The functions in this script are designed to process and visualize genomic data regarding read depth, making it easier to identify variations in coverage that may indicate structural genomic variations:
 ```
 source('Rscripts.R')
 ```
-
-To review the code of a function, simply type in your console:
+🤓 For the students who are interested in the code, simply type in your console:
 ```
 View(read_depth)
 ```
-
 Comments have been included to clarify the purpose and functionality of each function.
 
 Read the depth file for isolate LC2434A1:
@@ -84,11 +92,11 @@ hist_depth(LC2434A1)
 ❓Question 4.1: What insights do you gather when comparing this specific isolate's median depths per chromosome?
 > 💡 Hint: compare chromosome 5 with the three other chromosomes
 
-The previous figure gives you an idea of the trend. Let's throw some statistics in. 
+The previous figure gave you an idea of the trend. Let's throw some statistics in. 
 
 
+# 3️⃣ Genome-wide median read depth
 
-### STEP ONE: Genome-wide median read depth
 Calculate the median read depth across all positions in the genome:
 ```
 LC2434A1.genome.median <- median(LC2434A1[,3])
