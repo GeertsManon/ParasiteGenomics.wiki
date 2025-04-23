@@ -75,15 +75,12 @@ View(read_depth)
 ```
 Comments have been included to clarify the purpose and functionality of each function.
 
-Read the depth file for isolate LC2434A1:
+Read the depth file for isolate LC2434A1 and plot the information:
 ```
 LC2434A1 <- read_depth('LC2434A1_sorted.depth')
-```
-
-Take a moment to examine the **per-site read depths per chromosome**. Please be patient, as plotting this information may take some time due to the volume of data involved.
-```
 plot_depth(LC2434A1)
 ```
+> Please be patient, as plotting this information may take some time because of the volume of data involved.
 
 This will produce an interactive plot. Hover over the plot to display the results at a certain point within the plot. Focus on the median depth per chromosome. Alternatively, we can visualize the distribution of read depths per chromosome:
 ```
@@ -109,7 +106,7 @@ This should output the following result:
 
 This value (52) represents the median read depth across all genomic positions in the LC2434A1 isolate. This will serve as our baseline for normalizing chromosome-specific depths.
 
-### STEP TWO: Median read depth per chromosome
+# 4️⃣ Median read depth per chromosome
 
 Calculate the **median read depth per chromosome**:
 ```
@@ -127,7 +124,7 @@ This should produce a table like this:
 ```
 Notice that most chromosomes have median depths in the mid- to upper 40s, but chromosome 5 (LbrM_05_v4_38) has a substantially higher median depth (76). This suggests that chromosome 5 might have a higher copy number than the other chromosomes.
 
-### STEP THREE: Haploid chromosome copy number
+# 5️⃣ Haploid chromosome copy number
 
 Divide the chromosomal median read depths by the genome-wide median read depth to get the [haploid](https://www.genome.gov/genetics-glossary/haploid) chromosome copy numbers:
 ```
@@ -144,7 +141,7 @@ The output should look like this:
 4 LbrM_10_v4_47          46 0.8846154
 ```
 
-### STEP FOUR: Interpretation
+# 5️⃣ Interpretation
 
 The haploid copy number (HCN) values have important biological interpretations:
 * A value of approximately 1.0 indicates a standard haploid copy number (expected in a balanced genome)
@@ -156,7 +153,7 @@ For the LC2434A1 isolate:
 * Chromosomes 1, 2, and 10 have HCN values slightly below 1.0 (between 0.88 and 0.94), which is close to the expected value of 1.0.
 * Chromosome 5 has an HCN of approximately 1.46, which is nearly 1.5 times the expected value, strongly suggesting additional copies of this chromosome. Can you guess how many copies of chromosome 5 the LC2434A1 isolate has, assuming the organism is normally diploid?
 
-In Leishmania parasites, chromosomal copy number variations are common adaptations to environmental stresses and drug pressures or can be characteristic of specific strains. The elevated copy number of chromosome 5 in LC2434A1 may confer specific biological properties on this isolate.
+In _Leishmania_ parasites, chromosomal CNVs are common adaptations to environmental stresses and drug pressures or can be characteristic of specific strains. The elevated copy number of chromosome 5 in LC2434A1 may confer specific biological properties on this isolate.
 
 Repeat these steps for isolates LC1408A1 and PER069A1 and fill in the following table:
 
