@@ -61,4 +61,4 @@ samtools flagstat LC2434A1_sorted.bam
 
 ❓Question 3.4: How many alignments with mapping quality higher than 20?
 
-> Hint: have a look at the [samtools view documentation](http://www.htslib.org/doc/samtools-view.html) and the `-q` option.
+> 💡 Hint: have a look at the [samtools view documentation](http://www.htslib.org/doc/samtools-view.html) and the `-q` option.
