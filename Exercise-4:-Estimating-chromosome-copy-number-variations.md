@@ -1,3 +1,5 @@
+# Calculating per-site read depths
+
 Based on read depths, we will estimate [copy number variations](https://www.genome.gov/genetics-glossary/Copy-Number-Variation). We will start by computing the read depth at each position within the genome using [SAMtools depth](http://www.htslib.org/doc/samtools-depth.html). Note that you could count only the reads with a minimum mapping quality Q. It is important to leave this option at the default value of 0. This is because reads will have a low mapping quality within gene arrays (or genes with high copies). After all, such reads potentially map to multiple positions. We will use the `-a` option to output depths at all positions, including those with zero reads.
 ```
 samtools depth -a LC2434A1_sorted.bam > LC2434A1_sorted.depth
@@ -14,6 +16,101 @@ Have a look at the depth file. Notice that the first column contains the chromos
 less -S LC2434A1_sorted.depth
 ```
 
+# Transfer files to your local computer
+
 We will now analyze the read depth in R to estimate chromosome and local copy numbers. Download following files from the supercomputer to your local computer:
 * Step one: 
+<img width="1467" alt="image" src="https://github.com/user-attachments/assets/3ce3bfa2-5643-479f-a127-586b75b7b671" />
+* Step two: 
+<img width="1513" alt="image" src="https://github.com/user-attachments/assets/46815f30-1c73-4f1e-821e-5a6310cf141a" />
+* Step three: 
+<img width="1513" alt="image" src="https://github.com/user-attachments/assets/1cf4e426-569c-4355-9005-fe73642eacd9" />
 
+# Calculate chromosome CNVs in R Studio
+
+Within R Studio, set the working directory to the directory where you downloaded the files, e.g.:
+```
+setwd("~/Desktop/")
+```
+
+Install the R packages for this session:
+```
+if (!requireNamespace("ggplot2", quietly = TRUE))
+  install.packages("ggplot2")
+if (!requireNamespace("dplyr", quietly = TRUE))
+  install.packages("dplyr")
+if (!requireNamespace("plotly", quietly = TRUE))
+  install.packages("plotly")
+if (!requireNamespace("scales", quietly = TRUE))
+  install.packages("scales")
+```
+
+Load the R packages:
+```
+library(plotly)
+library(ggplot2)
+library(dplyr)
+library(scales)
+```
+
+I have written some functions that can be loaded into your R session. The functions in this script are designed to process and visualize genomic data regarding read depth across chromosomes, making it easier to identify variations in coverage that may indicate structural genomic variations:
+```
+source('Rscripts.R')
+```
+
+To review the code of a function, simply type in your console:
+```
+View(read_depth)
+```
+
+Comments have been included to clarify the purpose and functionality of each function.
+
+Read the depth file for isolate LC2434A1:
+```
+LC2434A1 <- read_depth('LC2434A1_sorted.depth')
+```
+
+Take a moment to examine the **per-site read depths per chromosome**. Please be patient, as plotting this information may take some time due to the volume of data involved.
+```
+plot_depth(LC2434A1)
+```
+
+This will produce an interactive plot. Hover over the plot to display the results at a certain point within the plot. Focus on the median depth per chromosome. Alternatively, we can visualize the distribution of read depths per chromosome:
+```
+hist_depth(LC2434A1)
+```
+What insights do you gather when comparing this particular isolate's median depths per chromosome?
+
+Calculate the median read depth across all positions in the genome:
+```
+LC2434A1.genome.median <- median(LC2434A1[,3])
+LC2434A1.genome.median
+```
+
+Calculate the median read depth for each chromosome:
+```
+LC2434A1.chr.median <- calc_somy(LC2434A1)
+LC2434A1.chr.median
+```
+
+Divide the chromosomal median read depths by the genome-wide median read depth to get the [haploid](https://www.genome.gov/genetics-glossary/haploid) chromosome copy numbers:
+```
+LC2434A1.chr.median$HaploidCN <- LC2434A1.chr.median$MedianDepth/LC2434A1.genome.median
+LC2434A1.chr.median
+```
+
+Repeat these steps for isolates LC1408A1 and PER069A1 and fill in the following table:
+Chromosome | LC2434A1 | LC1408A1 | PER069A1
+-- | -- | -- | --
+LbrM_01_v4_35 | | |
+LbrM_02_v4_37 | | |
+LbrM_05_v4_38 | | |
+LbrM_10_v4_47 | | |
+
+❓Question 4.1: What is the median read depth across the genome of LC1408A1?
+
+❓Question 4.2: What is the median read depth for chromosomes 1 and 5 in isolate LC1408A1?
+
+❓Question 4.3: Assuming [diploidy](https://www.genome.gov/genetics-glossary/Diploid), what is the copy number for chromosome 5 in LC1408A1?
+
+❓Question 4.4: Which isolates and chromosomes show variation in chromosome copy number?
