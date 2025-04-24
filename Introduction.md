@@ -27,7 +27,7 @@ cd ParasiteGenomics
 
 Create soft links of all the data into the `ParasiteGenomics` directory (current directory is specified with a `.`):
 ```
-ln -s /data/leuven/347/vsc34774/ParasiteGenomics/* .
+ln -s /staging/leuven/stg_00100/ParasiteGenomics/* .
 ```
 
 A **soft link** (symbolic link or symlink) is a special file system pointer that references another file or directory. Created with the `ln -s` command, these pointers redirect to the target location when accessed. Unlike regular files, soft links don't contain the actual data but simply store the path to the original file.
